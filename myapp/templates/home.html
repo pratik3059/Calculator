@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .calculator {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+        .calculator h2 {
+            margin-bottom: 20px;
+            color: #444;
+        }
+        .calculator input, 
+        .calculator select, 
+        .calculator button {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+        }
+        .calculator input:focus,
+        .calculator select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102,126,234,0.5);
+            outline: none;
+        }
+        .calculator button {
+            background: #667eea;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .calculator button:hover {
+            background: #5563c1;
+        }
+        .answer-box {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>🧮 Pratik's Calculator</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="number" name="num1" placeholder="Enter first number" required>
+            <input type="number" name="num2" placeholder="Enter second number" required>
+            <select name="operation" required>
+                <option value="">-- Select Operation --</option>
+                <option value="+">➕ Add</option>
+                <option value="-">➖ Subtract</option>
+                <option value="*">✖ Multiply</option>
+                <option value="/">➗ Divide</option>
+            </select>
+            <button type="submit">Calculate</button>
+        </form>
+
+        {% if Answer != '' %}
+        <div class="answer-box">
+            ✅ Answer: {{ Answer }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
